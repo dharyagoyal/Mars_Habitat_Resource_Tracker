@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olympus Mons Base · Resource Tracker</title>
+  <!-- Futuristic font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="site-header">
+    <div class="title">
+      <span class="title-accent">OLYMPUS MONS BASE</span>
+      <h1>Mars Habitat Resource Tracker</h1>
+    </div>
+    <div class="header-meta">
+      <span class="badge accent">SOL-128</span>
+      <span class="badge">LAT 18.65°N</span>
+      <span class="badge">LON 226.2°E</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- MAIN STATUS PANEL -->
+    <section id="main-status" class="card status-panel" aria-labelledby="status-title">
+      <div class="emergency-banner" aria-live="assertive" aria-atomic="true">EMERGENCY</div>
+      <div class="card-head">
+        <h2 id="status-title">Habitat Status</h2>
+        <button id="overrideBtn" class="btn danger">Manual Override</button>
+      </div>
+      <div class="status-body">
+        <div class="status-indicator ok" id="statusIndicator">NORMAL</div>
+        <p class="status-note">Environmental controls within nominal parameters.</p>
+      </div>
+    </section>
+
+    <!-- RESOURCE BARS -->
+    <section class="card" aria-labelledby="resources-title">
+      <div class="card-head">
+        <h2 id="resources-title">Vital Resources</h2>
+        <div class="mini-controls">
+          <button class="btn subtle" id="simulateTick">Simulate Update</button>
+        </div>
+      </div>
+
+      <div class="resource">
+        <div class="resource-label">
+          <span>Oxygen Level</span>
+          <span id="oxygenVal" class="mono">72%</span>
+        </div>
+        <div class="bar">
+          <div id="oxygenBar" class="bar-fill" style="width:72%"></div>
+        </div>
+      </div>
+
+      <div class="resource">
+        <div class="resource-label">
+          <span>Power Remaining</span>
+          <span id="powerVal" class="mono">56%</span>
+        </div>
+        <div class="bar">
+          <div id="powerBar" class="bar-fill" style="width:56%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREW STATUS -->
+    <section class="card" aria-labelledby="crew-title">
+      <div class="card-head">
+        <h2 id="crew-title">Crew Status</h2>
+        <div class="segmented" role="tablist" aria-label="Crew Filter">
+          <button class="seg-btn active" role="tab" aria-selected="true" data-filter="active">Active Missions</button>
+          <button class="seg-btn" role="tab" aria-selected="false" data-filter="rest">Rest / Standby</button>
+        </div>
+      </div>
+
+      <ul class="crew-list" id="crewList">
+        <li class="crew-item" data-state="active">
+          <span class="crew-name">Cmdr. R. Nyberg</span>
+          <span class="crew-task">EVA – Solar Array Inspection</span>
+        </li>
+        <li class="crew-item" data-state="active">
+          <span class="crew-name">Spec. K. Imai</span>
+          <span class="crew-task">Regolith Sample Analysis</span>
+        </li>
+        <li class="crew-item" data-state="rest">
+          <span class="crew-name">Dr. A. Banerjee</span>
+          <span class="crew-task">Rest Cycle</span>
+        </li>
+        <li class="crew-item" data-state="rest">
+          <span class="crew-name">Eng. M. Ortega</span>
+          <span class="crew-task">Standby – Comms</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SOLAR RADIATION MONITOR (UNIQUE FEATURE) -->
+    <section class="card" aria-labelledby="rad-title">
+      <div class="card-head">
+        <h2 id="rad-title">Solar Radiation Monitor</h2>
+        <button id="refreshRad" class="btn subtle">Refresh Reading</button>
+      </div>
+      <div class="radiation">
+        <div class="reading">
+          <span class="label">Current Risk:</span>
+          <span id="radBadge" class="risk-badge low">LOW</span>
+        </div>
+        <p class="hint">Radiation values are simulated for demo purposes.</p>
+      </div>
+    </section>
+
+    <!-- OPERATIONS LOG -->
+    <section class="card" aria-labelledby="log-title">
+      <div class="card-head">
+        <h2 id="log-title">Operations Log</h2>
+      </div>
+      <ul class="log" id="log"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="mono">V1.0 · UTC-3:12 MTC</span>
+    <span>Contact: base-ops@olympusmons.mars</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

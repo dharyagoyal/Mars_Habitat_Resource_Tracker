@@ -1,0 +1,105 @@
+:root{
+  --mars-red:#8B2E1A;      /* deep red */
+  --mars-orange:#CC4E24;   /* burnt orange */
+  --space-black:#0A0A0A;   /* deep space */
+  --panel:#121212;         /* panel base */
+  --accent:#82F5D1;        /* subtle neon accent */
+  --accent-2:#7AA2FF;      /* optional cool accent */
+  --ok:#2e9d57;            /* nominal green */
+  --critical:#C62828;      /* emergency red */
+  --text:#EAEAEA;
+  --muted:#9AA0A6;
+  --border:#1e1e1e;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--text);
+  background: radial-gradient(1200px 700px at 80% -10%, rgba(204,78,36,0.25), transparent 50%),
+              radial-gradient(1000px 600px at -10% 110%, rgba(139,46,26,0.28), transparent 50%),
+              linear-gradient(180deg, #0b0b0b, #0a0a0a 40%, #0a0a0a);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height:1.4;
+}
+
+/* subtle scanline grid */
+.bg-grid{position:fixed; inset:0; pointer-events:none; background:
+  linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px; mix-blend-mode: overlay;}
+
+.site-header, .site-footer{display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:16px 24px; border-bottom:1px solid var(--border)}
+.site-footer{border-top:1px solid var(--border); border-bottom:none; color:var(--muted)}
+.title h1{font-family:"Orbitron", system-ui, sans-serif; font-weight:800; letter-spacing:1px; margin:6px 0 0;}
+.title-accent{color:var(--accent); font-family:"Orbitron", system-ui, sans-serif; font-weight:700; font-size:.85rem}
+.header-meta{display:flex; gap:.5rem; align-items:center}
+.badge{border:1px solid var(--border); padding:.25rem .5rem; border-radius:999px; color:var(--muted)}
+.badge.accent{color:var(--accent); border-color:rgba(130,245,209,.35)}
+
+.grid{display:grid; gap:16px; padding:16px; grid-template-columns: repeat(12, 1fr)}
+.card{grid-column: span 6; background:linear-gradient(180deg, #121212, #0e0e0e); border:1px solid var(--border); border-radius:16px; padding:16px; position:relative; box-shadow: 0 10px 30px rgba(0,0,0,.35)}
+.card-head{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px}
+.card h2{font-family:"Orbitron", system-ui, sans-serif; letter-spacing:.5px; margin:0}
+
+/* Full-width items */
+.status-panel{grid-column: span 12; overflow:hidden}
+.log{grid-column: span 12}
+
+/* Buttons */
+.btn{font:inherit; padding:.55rem .9rem; border-radius:12px; border:1px solid var(--border); background:#151515; color:var(--text); cursor:pointer; transition:transform .06s ease, box-shadow .2s ease, border-color .2s ease}
+.btn:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(0)}
+.btn.danger{border-color:rgba(198,40,40,.5); background:linear-gradient(180deg,#1a0f0f,#140b1)}
+.btn.subtle{border-color:#1b1b1b; background:#101010; color:var(--muted)}
+
+/* Status Panel */
+.status-body{display:flex; align-items:center; gap:16px}
+.status-indicator{padding:.35rem .75rem; border-radius:10px; border:1px solid var(--border); font-weight:700; letter-spacing:1px}
+.status-indicator.ok{background:rgba(46,157,87,.12); color:#8FF1B5; text-shadow:0 0 8px rgba(143,241,181,.25)}
+.status-indicator.critical{background:rgba(198,40,40,.12); color:#FFA3A3; text-shadow:0 0 10px rgba(255,0,0,.25)}
+.status-note{color:var(--muted)}
+
+/* Emergency Overlay */
+.emergency-banner{position:absolute; inset:0; display:grid; place-items:center; font-family:"Orbitron", system-ui, sans-serif; font-weight:900; font-size:clamp(2.2rem, 6vw, 5rem); letter-spacing:.2rem; color:rgba(255,255,255,.12); background:repeating-linear-gradient( 45deg, rgba(198,40,40,.08) 0 10px, rgba(204,78,36,.08) 10px 20px ); mix-blend-mode:screen; backdrop-filter:blur(0px); opacity:0; pointer-events:none; transition:opacity .25s ease}
+.status-panel.critical .emergency-banner{opacity:1}
+.status-panel{transition:background-color .25s ease, border-color .25s ease}
+.status-panel{background:linear-gradient(180deg, #101313, #0c0c0c)}
+.status-panel.critical{background:linear-gradient(180deg, #1b0f0f, #120707); border-color:rgba(198,40,40,.45)}
+
+/* Resources */
+.resource{margin:16px 0}
+.resource-label{display:flex; justify-content:space-between; color:var(--muted)}
+.mono{font-variant-numeric:tabular-nums;}
+.bar{height:14px; background:#131313; border:1px solid var(--border); border-radius:999px; overflow:hidden}
+.bar-fill{height:100%; width:0; background: linear-gradient(90deg, var(--mars-orange), var(--mars-red)); box-shadow:0 0 18px rgba(204,78,36,.35) inset; transition: width .6s ease}
+
+/* Crew */
+.segmented{display:inline-flex; background:#0f0f0f; border:1px solid var(--border); border-radius:12px; padding:4px}
+.seg-btn{background:transparent; border:none; color:var(--muted); padding:.35rem .7rem; border-radius:8px; cursor:pointer}
+.seg-btn.active{background:#1a1a1a; color:var(--accent); outline:1px solid rgba(130,245,209,.25)}
+.crew-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.crew-item{display:flex; justify-content:space-between; gap:16px; background:#101010; border:1px solid var(--border); padding:10px 12px; border-radius:10px}
+.crew-name{color:#E5E5E5}
+.crew-task{color:var(--muted)}
+
+/* Radiation Monitor */
+.radiation{display:flex; flex-direction:column; gap:8px}
+.reading{display:flex; align-items:center; gap:8px}
+.label{color:var(--muted)}
+.risk-badge{padding:.25rem .6rem; border-radius:10px; border:1px solid var(--border); font-weight:800; letter-spacing:.06em; font-family:"Orbitron", system-ui, sans-serif}
+.risk-badge.low{background:rgba(46,157,87,.12); color:#8FF1B5}
+.risk-badge.mod{background:rgba(204,78,36,.15); color:#FFC29B}
+.risk-badge.high{background:rgba(198,40,40,.15); color:#FF9E9E; animation:pulse 1.5s infinite ease-in-out}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.35)}70%{box-shadow:0 0 20px 10px rgba(198,40,40,0)}100%{box-shadow:0 0 0 0 rgba(198,40,40,0)}}
+.hint{color:var(--muted); font-size:.9rem}
+
+/* Log */
+.log{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.log li{background:#0f0f0f; border:1px solid var(--border); padding:10px 12px; border-radius:8px; color:#cfd2d6}
+
+/* Responsive */
+@media (max-width: 900px){
+  .card{grid-column: span 12}
+}
